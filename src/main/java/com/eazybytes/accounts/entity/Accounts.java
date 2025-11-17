@@ -2,9 +2,6 @@ package com.eazybytes.accounts.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-
-import javax.xml.crypto.dsig.spec.XSLTTransformParameterSpec;
-import java.time.LocalDate;
 @Entity
 @Table(name = "accounts")
 @Getter
@@ -12,7 +9,7 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @NoArgsConstructor
 @ToString
-public class Accounts {
+public class Accounts extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     @Column(name = "account_number")
@@ -20,7 +17,7 @@ public class Accounts {
     @Column(name = "account_type")
     private String accountType;
     @Column(name = "customer_id")
-    private Integer customerId;
+    private Long customerId;
     @Column(name = "branch_address")
     private String branchAddress;
 

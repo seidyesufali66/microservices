@@ -11,14 +11,15 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @ToString
 @Table(name = "customers")
-public class Customer {
+public class Customer extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     @Column(name = "customer_id")
-    private Integer customerId;
+    private Long customerId;
     private String name;
     private String email;
-    private String mobile;
+    @Column(name = "mobile_number")
+    private String mobileNumebr;
 
 
     }
